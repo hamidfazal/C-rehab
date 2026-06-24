@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cardiac Rehabilitation | Dr. Hamid Fazal's Clinical Cardiology Series</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blue-dark: #0a2e5c;
+            --blue-mid: #1a4b7a;
+            --blue-primary: #2a6a9e;
+            --blue-light: #e8f0fe;
+            --blue-accent: #3b82c4;
+            --red-accent: #b22234;
+            --red-light: #fde8e8;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f4f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-500: #64748b;
+            --gray-700: #334155;
+            --gray-900: #0f172a;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 3px rgba(10, 46, 92, 0.08);
+            --shadow-md: 0 4px 20px rgba(10, 46, 92, 0.10);
+            --shadow-lg: 0 8px 40px rgba(10, 46, 92, 0.14);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: 0.25s ease;
+            --font-serif: 'Georgia', 'Times New Roman', serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            --max-width: 1120px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--gray-50);
+            color: var(--gray-900);
+            line-height: 1.7;
+            font-size: 1.05rem;
+            padding: 0 1rem;
+        }
+
+        a {
+            color: var(--blue-primary);
+            text-decoration: none;
+            transition: color var(--transition);
+        }
+        a:hover {
+            color: var(--red-accent);
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 1.5rem 0 3rem;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--gray-100);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--blue-primary);
+            border-radius: 6px;
+        }
+
+        /* ===== PRINT ===== */
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+                font-size: 11pt;
+            }
+            .container {
+                max-width: 100%;
+                padding: 0.5in;
+            }
+            .toc-sticky {
+                display: none !important;
+            }
+            .hero {
+                page-break-after: avoid;
+            }
+            .author-card {
+                page-break-inside: avoid;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .card,
+            .pearl-card,
+            .highlight-box,
+            .take-home {
+                break-inside: avoid;
+                box-shadow: none !important;
+                border: 1px solid #ddd;
+            }
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(145deg, var(--blue-dark) 0%, var(--blue-mid) 60%, var(--blue-primary) 100%);
+            color: var(--white);
+            padding: 3rem 2rem 2.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -10%;
+            width: 50%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.04) 0%, transparent 70%);
+            pointer-events: none;
+            border-radius: 50%;
+        }
+        .hero-suptitle {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            opacity: 0.8;
+            font-weight: 400;
+            margin-bottom: 0.4rem;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: 2.6rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 0.25rem;
+            position: relative;
+            z-index: 1;
+            letter-spacing: -0.01em;
+        }
+        .hero-title .accent {
+            color: #ffd9b3;
+        }
+        .hero-sub {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            font-weight: 300;
+            max-width: 700px;
+            margin-top: 0.3rem;
+            position: relative;
+            z-index: 1;
+            border-left: 3px solid rgba(255, 255, 255, 0.25);
+            padding-left: 1rem;
+        }
+        .hero-topic {
+            display: inline-block;
+            margin-top: 0.75rem;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(4px);
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            position: relative;
+            z-index: 1;
+        }
+        .hero-topic span {
+            color: #ffd9b3;
+        }
+
+        @media (max-width: 640px) {
+            .hero {
+                padding: 2rem 1.25rem 1.75rem;
+            }
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            .hero-sub {
+                font-size: 0.95rem;
+                padding-left: 0.75rem;
+            }
+        }
+
+        /* ===== AUTHOR CARD ===== */
+        .author-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            padding: 1.75rem 2rem;
+            margin-bottom: 2.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: flex-start;
+            border: 1px solid var(--gray-200);
+            transition: box-shadow var(--transition);
+        }
+        .author-card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+        .author-avatar {
+            flex: 0 0 110px;
+        }
+        .author-avatar img {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--blue-light);
+            box-shadow: var(--shadow-sm);
+            display: block;
+            background: var(--gray-100);
+        }
+        .author-info {
+            flex: 1;
+            min-width: 200px;
+        }
+        .author-name {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--blue-dark);
+        }
+        .author-creds {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+            margin-top: -0.1rem;
+        }
+        .author-bio {
+            margin: 0.5rem 0 0.6rem;
+            font-size: 0.95rem;
+            color: var(--gray-700);
+            max-width: 650px;
+        }
+        .author-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 0.5rem;
+            margin: 0.3rem 0 0.5rem;
+        }
+        .badge {
+            display: inline-block;
+            background: var(--blue-light);
+            color: var(--blue-dark);
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            border: 1px solid rgba(42, 106, 158, 0.15);
+        }
+        .badge-accent {
+            background: var(--red-light);
+            color: var(--red-accent);
+            border-color: rgba(178, 34, 52, 0.15);
+        }
+        .author-quote {
+            font-style: italic;
+            color: var(--blue-mid);
+            font-size: 0.95rem;
+            border-left: 3px solid var(--red-accent);
+            padding-left: 0.9rem;
+            margin-top: 0.4rem;
+            opacity: 0.85;
+        }
+
+        @media (max-width: 540px) {
+            .author-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 1.5rem;
+            }
+            .author-avatar {
+                flex: 0 0 auto;
+            }
+            .author-bio {
+                max-width: 100%;
+            }
+            .author-badges {
+                justify-content: center;
+            }
+            .author-quote {
+                text-align: left;
+            }
+        }
+
+        /* ===== TOC STICKY ===== */
+        .toc-sticky {
+            position: sticky;
+            top: 1rem;
+            z-index: 40;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            padding: 1rem 1.5rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--gray-200);
+            transition: box-shadow var(--transition);
+        }
+        .toc-sticky:hover {
+            box-shadow: var(--shadow-lg);
+        }
+        .toc-sticky summary {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--blue-dark);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            user-select: none;
+        }
+        .toc-sticky summary::-webkit-details-marker {
+            color: var(--blue-primary);
+        }
+        .toc-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem 0.9rem;
+            padding-top: 0.7rem;
+            margin-top: 0.3rem;
+            border-top: 1px solid var(--gray-200);
+        }
+        .toc-grid a {
+            font-size: 0.85rem;
+            color: var(--gray-700);
+            font-weight: 500;
+            padding: 0.15rem 0;
+            border-bottom: 2px solid transparent;
+            transition: all var(--transition);
+        }
+        .toc-grid a:hover {
+            color: var(--blue-primary);
+            border-bottom-color: var(--blue-primary);
+            text-decoration: none;
+        }
+        @media (max-width: 480px) {
+            .toc-sticky {
+                padding: 0.75rem 1rem;
+            }
+            .toc-grid a {
+                font-size: 0.8rem;
+            }
+        }
+
+        /* ===== SECTION HEADINGS ===== */
+        .section {
+            scroll-margin-top: 5rem;
+            margin-bottom: 2.5rem;
+        }
+        .section-head {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--blue-dark);
+            border-bottom: 3px solid var(--blue-primary);
+            padding-bottom: 0.3rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .section-head .num {
+            font-size: 1.1rem;
+            color: var(--blue-primary);
+            font-weight: 400;
+            opacity: 0.6;
+            font-family: var(--font-sans);
+        }
+        .section-head-sm {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--blue-mid);
+            margin: 1.6rem 0 0.8rem;
+        }
+        .section-head-sm .num {
+            font-size: 0.9rem;
+            color: var(--blue-primary);
+            font-weight: 400;
+            opacity: 0.5;
+            font-family: var(--font-sans);
+        }
+
+        @media (max-width: 600px) {
+            .section-head {
+                font-size: 1.4rem;
+            }
+            .section-head-sm {
+                font-size: 1.15rem;
+            }
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            padding: 1.5rem 1.75rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--gray-200);
+            transition: box-shadow var(--transition), border-color var(--transition);
+        }
+        .card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--gray-300);
+        }
+        .card-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--blue-dark);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .card-title .icon {
+            font-size: 1.2rem;
+        }
+
+        /* ===== PEARL CARDS ===== */
+        .pearl-card {
+            background: var(--blue-light);
+            border-left: 5px solid var(--blue-primary);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            padding: 1.25rem 1.5rem;
+            margin: 1.25rem 0;
+        }
+        .pearl-card strong {
+            color: var(--blue-dark);
+        }
+
+        /* ===== HIGHLIGHT BOXES ===== */
+        .highlight-box {
+            background: var(--gray-100);
+            border-radius: var(--radius);
+            padding: 1.25rem 1.5rem;
+            margin: 1.25rem 0;
+            border-left: 5px solid var(--blue-primary);
+        }
+        .highlight-box.red {
+            border-left-color: var(--red-accent);
+            background: var(--red-light);
+        }
+        .highlight-box.gold {
+            border-left-color: #b8860b;
+            background: #fdf8ee;
+        }
+        .highlight-box.green {
+            border-left-color: #1e7e34;
+            background: #edf7ed;
+        }
+
+        /* ===== TAKE-HOME ===== */
+        .take-home {
+            background: var(--blue-dark);
+            color: var(--white);
+            border-radius: var(--radius);
+            padding: 1.75rem 2rem;
+            margin: 2rem 0 1.5rem;
+            box-shadow: var(--shadow-md);
+        }
+        .take-home h3 {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            color: #ffd9b3;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .take-home ul {
+            list-style: none;
+            padding: 0;
+        }
+        .take-home li {
+            padding: 0.3rem 0 0.3rem 1.6rem;
+            position: relative;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .take-home li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: #ffd9b3;
+            font-size: 0.8rem;
+        }
+        .take-home li:last-child {
+            border-bottom: none;
+        }
+
+        /* ===== TABLES ===== */
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.25rem 0;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--gray-200);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            min-width: 480px;
+        }
+        thead {
+            background: var(--blue-dark);
+            color: var(--white);
+        }
+        th,
+        td {
+            padding: 0.7rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        th {
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        tbody tr:hover {
+            background: var(--blue-light);
+        }
+        @media (max-width: 520px) {
+            table {
+                font-size: 0.85rem;
+                min-width: 320px;
+            }
+            th,
+            td {
+                padding: 0.5rem 0.7rem;
+            }
+        }
+
+        /* ===== ALGORITHM / STEPWISE ===== */
+        .step-list {
+            list-style: none;
+            padding: 0;
+            counter-reset: step;
+        }
+        .step-list li {
+            counter-increment: step;
+            padding: 0.6rem 0 0.6rem 2.8rem;
+            position: relative;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        .step-list li:last-child {
+            border-bottom: none;
+        }
+        .step-list li::before {
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0.6rem;
+            width: 2rem;
+            height: 2rem;
+            background: var(--blue-primary);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.85rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .step-list li .sub {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--gray-500);
+            margin-top: 0.1rem;
+        }
+
+        /* ===== ECG BOX ===== */
+        .ecg-box {
+            background: #f0f4f8;
+            border: 2px solid var(--blue-primary);
+            border-radius: var(--radius);
+            padding: 1.25rem 1.5rem;
+            margin: 1.25rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .ecg-box .label {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            color: var(--blue-dark);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem 1rem;
+            margin: 1.25rem 0;
+            padding: 1rem 0;
+            border-top: 2px solid var(--gray-200);
+            border-bottom: 2px solid var(--gray-200);
+        }
+        .timeline-item {
+            flex: 1 1 160px;
+            background: var(--white);
+            border-radius: var(--radius-sm);
+            padding: 0.6rem 1rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+            text-align: center;
+        }
+        .timeline-item .phase {
+            font-weight: 700;
+            color: var(--blue-dark);
+            font-size: 0.9rem;
+        }
+        .timeline-item .desc {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        /* ===== DRUG TABLE ===== */
+        .drug-table th:first-child {
+            width: 26%;
+        }
+        .drug-table th:nth-child(2) {
+            width: 30%;
+        }
+        .drug-table th:nth-child(3) {
+            width: 24%;
+        }
+        .drug-table th:nth-child(4) {
+            width: 20%;
+        }
+
+        /* ===== PITFALLS ===== */
+        .pitfall-list {
+            list-style: none;
+            padding: 0;
+        }
+        .pitfall-list li {
+            padding: 0.5rem 0 0.5rem 1.8rem;
+            position: relative;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        .pitfall-list li:last-child {
+            border-bottom: none;
+        }
+        .pitfall-list li::before {
+            content: '⚠';
+            position: absolute;
+            left: 0;
+            color: var(--red-accent);
+        }
+
+        /* ===== COMPLICATION CARDS ===== */
+        .comp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .comp-item {
+            background: var(--white);
+            border-radius: var(--radius-sm);
+            padding: 0.9rem 1.2rem;
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+        }
+        .comp-item:hover {
+            border-color: var(--red-accent);
+            box-shadow: var(--shadow-md);
+        }
+        .comp-item .title {
+            font-weight: 700;
+            color: var(--red-accent);
+            font-size: 0.9rem;
+        }
+        .comp-item .desc {
+            font-size: 0.9rem;
+            color: var(--gray-700);
+            margin-top: 0.1rem;
+        }
+
+        /* ===== REFERENCES ===== */
+        .ref-list {
+            list-style: none;
+            padding: 0;
+            font-size: 0.9rem;
+        }
+        .ref-list li {
+            padding: 0.3rem 0 0.3rem 1.8rem;
+            position: relative;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        .ref-list li:last-child {
+            border-bottom: none;
+        }
+        .ref-list li::before {
+            content: '📄';
+            position: absolute;
+            left: 0;
+            font-size: 0.85rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            margin-top: 3rem;
+            padding: 2rem 0 1rem;
+            border-top: 2px solid var(--gray-200);
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+        .footer-brand {
+            font-weight: 700;
+            color: var(--blue-dark);
+            font-size: 1rem;
+        }
+        .footer a {
+            color: var(--blue-primary);
+        }
+
+        /* ===== UTILITIES ===== */
+        .mt-1 {
+            margin-top: 0.75rem;
+        }
+        .mt-2 {
+            margin-top: 1.5rem;
+        }
+        .mb-1 {
+            margin-bottom: 0.75rem;
+        }
+        .mb-2 {
+            margin-bottom: 1.5rem;
+        }
+        .text-muted {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        /* responsive images */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* back to top (simple) */
+        .back-top {
+            display: inline-block;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* smooth spacing */
+        p,
+        li {
+            max-width: 75ch;
+        }
+        .card p,
+        .card li {
+            max-width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ===== HERO ===== -->
+        <header class="hero">
+            <div class="hero-suptitle">Dr. Hamid Fazal's · Clinical Cardiology &amp; Cardiovascular Medicine Series</div>
+            <h1 class="hero-title">Cardiac <span class="accent">Rehabilitation</span></h1>
+            <div class="hero-sub">Restoring function, reducing risk, and rebuilding lives after cardiac events — a comprehensive, evidence-based approach to secondary prevention and holistic recovery.</div>
+            <div class="hero-topic">📘 <span>Topic 18</span> · Preventive Cardiology · Secondary Prevention</div>
+        </header>
+
+        <!-- ===== AUTHOR CARD ===== -->
+        <section class="author-card">
+            <div class="author-avatar">
+                <img src="https://i.ibb.co/YFQ2M7Jp/IMG-20230818-WA0013.jpg" alt="Dr. Hamid Fazal" loading="lazy" />
+            </div>
+            <div class="author-info">
+                <div class="author-name">Dr. Hamid Fazal</div>
+                <div class="author-creds">MBBS, MD, ECFMG Certified, PGD (Nutrition)</div>
+                <div class="author-bio">
+                    Dr. Hamid Fazal is a physician with interests spanning Internal Medicine, Cardiology, Preventive Cardiology,
+                    Heart Failure, Hypertension, Vascular Medicine, Clinical Nutrition, Neuropsychiatry, Community Medicine,
+                    and Medical Education. His educational philosophy emphasizes clinical reasoning, bedside medicine,
+                    evidence-based practice, and compassionate patient-centered care. Through this series, he aims to bridge
+                    theoretical knowledge with practical real-world cardiovascular medicine, helping learners develop deep
+                    understanding rather than rote memorization.
+                </div>
+                <div class="author-badges">
+                    <span class="badge">Internal Medicine</span>
+                    <span class="badge">Cardiology</span>
+                    <span class="badge badge-accent">Preventive Cardiology</span>
+                    <span class="badge">Heart Failure</span>
+                    <span class="badge">Hypertension</span>
+                    <span class="badge">Vascular Medicine</span>
+                    <span class="badge">Clinical Nutrition</span>
+                    <span class="badge badge-accent">Medical Education</span>
+                </div>
+                <div class="author-quote">"Exploring cardiovascular medicine through clinical reasoning, evidence, and compassionate care."</div>
+            </div>
+        </section>
+
+        <!-- ===== STICKY TOC ===== -->
+        <nav class="toc-sticky" aria-label="Table of Contents">
+            <details open>
+                <summary>📑 Contents &amp; Navigation</summary>
+                <div class="toc-grid">
+                    <a href="#objectives">Objectives</a>
+                    <a href="#introduction">Introduction</a>
+                    <a href="#pathophysiology">Pathophysiology</a>
+                    <a href="#main-content">Core Concepts</a>
+                    <a href="#clinical-reasoning">Clinical Reasoning</a>
+                    <a href="#patient-selection">Patient Selection</a>
+                    <a href="#diagnostic-approach">Diagnostic Approach</a>
+                    <a href="#management">Management</a>
+                    <a href="#complications">Complications</a>
+                    <a href="#pitfalls">Pitfalls</a>
+                    <a href="#pearls">Pearls</a>
+                    <a href="#take-home">Take-Home</a>
+                    <a href="#references">References</a>
+                </div>
+            </details>
+        </nav>
+
+        <!-- ============================================================ -->
+        <!-- 1. LEARNING OBJECTIVES -->
+        <!-- ============================================================ -->
+        <section class="section" id="objectives">
+            <h2 class="section-head"><span class="num">01</span> Learning Objectives</h2>
+            <div class="card">
+                <ul style="padding-left:1.4rem; list-style-type:square;">
+                    <li>Define cardiac rehabilitation (CR) and articulate its central role in secondary prevention.</li>
+                    <li>Understand the physiological basis of exercise training and risk-factor modification in cardiovascular disease.</li>
+                    <li>Identify appropriate candidates for CR and recognize absolute and relative contraindications.</li>
+                    <li>Describe the four phases of cardiac rehabilitation and their specific components.</li>
+                    <li>Develop an evidence-based exercise prescription and risk-stratification strategy.</li>
+                    <li>Recognize common pitfalls and complications in CR and implement strategies to mitigate them.</li>
+                    <li>Appreciate the psychosocial and behavioral dimensions of cardiac recovery.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 2. INTRODUCTION / CLINICAL SCENARIO -->
+        <!-- ============================================================ -->
+        <section class="section" id="introduction">
+            <h2 class="section-head"><span class="num">02</span> Clinical Introduction</h2>
+
+            <div class="highlight-box red">
+                <strong>📋 Clinical Scenario</strong><br />
+                A 62-year-old man with a history of hypertension and type 2 diabetes presents to the cardiology clinic
+                4 weeks after an uncomplicated inferior ST-elevation myocardial infarction (STEMI) treated with primary
+                percutaneous coronary intervention (PCI) to the right coronary artery. His left ventricular ejection
+                fraction is 50%. He is on optimal medical therapy: aspirin, ticagrelor, atorvastatin 80 mg, ramipril,
+                bisoprolol, and metformin. He reports feeling anxious about returning to daily activities, has
+                significant deconditioning, and is unsure about what level of physical activity is safe.
+                <br /><br />
+                <em>How do you guide this patient through recovery? What is the evidence for cardiac rehabilitation,
+                and how do you tailor it to his individual risk profile?</em>
+            </div>
+
+            <p>
+                Cardiac rehabilitation is one of the most powerful yet underutilized interventions in cardiovascular
+                medicine. It is far more than a supervised exercise program — it is a comprehensive, multidisciplinary
+                approach to secondary prevention that addresses the physical, psychological, and social dimensions of
+                recovery after a cardiac event. In this session, we will move beyond the textbook definition and explore
+                how to think about CR at the bedside, in the clinic, and across the continuum of care.
+            </p>
+            <p>
+                The evidence is robust: participation in CR reduces all-cause mortality by approximately 20–25% and
+                cardiovascular mortality by 25–30% in patients with coronary artery disease. Yet, paradoxically,
+                referral rates remain low, and adherence is suboptimal. As clinicians, we must not only prescribe
+                rehabilitation but also understand the barriers, tailor the approach, and champion its value to our patients.
+            </p>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 3. BASIC SCIENCE & PATHOPHYSIOLOGY -->
+        <!-- ============================================================ -->
+        <section class="section" id="pathophysiology">
+            <h2 class="section-head"><span class="num">03</span> Basic Science &amp; Pathophysiology</h2>
+
+            <p>
+                To prescribe cardiac rehabilitation intelligently, we must understand the physiological adaptations
+                that occur with exercise training and the pathophysiological processes we aim to modify.
+            </p>
+
+            <div class="card">
+                <div class="card-title"><span class="icon">❤️</span> Cardiovascular Adaptations to Exercise Training</div>
+                <ul style="padding-left:1.4rem; list-style-type:disc;">
+                    <li><strong>Central adaptations:</strong> Increased stroke volume, decreased resting and submaximal heart rate,
+                        improved left ventricular filling and contractile efficiency, and enhanced coronary vasodilatory capacity.</li>
+                    <li><strong>Peripheral adaptations:</strong> Improved skeletal muscle oxidative capacity, increased capillary
+                        density, enhanced mitochondrial function, and greater arteriovenous oxygen difference.</li>
+                    <li><strong>Vascular effects:</strong> Improved endothelial function, reduced arterial stiffness, and enhanced
+                        nitric oxide bioavailability — all of which contribute to atherosclerosis regression and stabilization.</li>
+                    <li><strong>Autonomic modulation:</strong> Increased vagal tone, reduced sympathetic outflow, and improved
+                        heart rate variability, reducing arrhythmic risk.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span class="icon">🔄</span> Pathophysiological Targets of Cardiac Rehabilitation</div>
+                <ul style="padding-left:1.4rem; list-style-type:disc;">
+                    <li><strong>Atherosclerosis progression:</strong> Exercise, lipid-lowering therapy, and blood pressure control
+                        slow the progression of atherosclerotic plaques and promote plaque stabilization.</li>
+                    <li><strong>Thrombotic risk:</strong> Antiplatelet therapy and improved endothelial function reduce
+                        the risk of recurrent thrombotic events.</li>
+                    <li><strong>Neurohormonal activation:</strong> Beta-blockade, ACE inhibition, and exercise training
+                        attenuate the maladaptive neurohormonal responses that drive adverse remodeling.</li>
+                    <li><strong>Metabolic syndrome:</strong> Weight reduction, glycemic control, and lipid optimization
+                        address the metabolic drivers of cardiovascular disease.</li>
+                </ul>
+            </div>
+
+            <p>
+                The key insight is that cardiac rehabilitation exerts its benefits through multiple simultaneous pathways.
+                It is not a single intervention but a symphony of therapies — exercise, education, risk-factor modification,
+                and psychological support — that synergistically reduce recurrent events and improve quality of life.
+            </p>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 4. MAIN TEACHING CONTENT -->
+        <!-- ============================================================ -->
+        <section class="section" id="main-content">
+            <h2 class="section-head"><span class="num">04</span> Core Concepts of Cardiac Rehabilitation</h2>
+
+            <h3 class="section-head-sm"><span class="num">4.1</span> The Four Phases of Cardiac Rehabilitation</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="phase">Phase I</div>
+                    <div class="desc">In-hospital · Acute recovery · Early mobilization</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="phase">Phase II</div>
+                    <div class="desc">Early outpatient · Supervised exercise · Education</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="phase">Phase III</div>
+                    <div class="desc">Maintenance · Ongoing exercise · Risk-factor control</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="phase">Phase IV</div>
+                    <div class="desc">Long-term · Community-based · Independent exercise</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span class="icon">🏥</span> Phase I — In-Hospital (Acute)</div>
+                <ul style="padding-left:1.4rem; list-style-type:disc;">
+                    <li>Begins as soon as the patient is hemodynamically stable, often within 24–48 hours after an acute event.</li>
+                    <li>Focus: early mobilization, graded activity (bedside sitting, standing, ambulation), and patient education
+                        about the event, risk factors, and the recovery trajectory.</li>
+                    <li>Assessment: functional capacity, comorbidities, and early identification of barriers to recovery.</li>
+                    <li>Multidisciplinary input: nursing, physiotherapy, dietetics, and psychology.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span class="icon">🏃</span> Phase II — Early Outpatient (Supervised)</div>
+                <ul style="padding-left:1.4rem; list-style-type:disc;">
+                    <li>Typically begins 2–6 weeks after discharge, continuing for 6–12 weeks.</li>
+                    <li>Components: medically supervised exercise training (ECG-monitored), risk-factor education,
+                        nutritional counseling, smoking cessation, and psychosocial support.</li>
+                    <li>Exercise prescription: individualized based on baseline functional capacity (e.g., 6-minute walk test,
+                        cardiopulmonary exercise testing).</li>
+                    <li>Frequency: 3–5 sessions per week, with a mix of aerobic and resistance training.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span class="icon">📈</span> Phase III — Maintenance</div>
+                <ul style="padding-left:1.4rem; list-style-type:disc;">
+                    <li>Transition to a less supervised setting, often in a community-based or home-based program.</li>
+                    <li>Focus: sustaining exercise habits, continued risk-factor optimization, and monitoring for
+                        recurrent symptoms.</li>
+                    <li>Patient empowerment: self-management strategies, wearable technology, and regular follow-up
+                        with the cardiology team.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><span class="icon">🌱</span> Phase IV — Long-Term Maintenance</div>
+                <ul style="padding-left:1.4rem; list-style-type:disc;">
+                    <li>Lifelong engagement in regular physical activity and adherence to secondary prevention measures.</li>
+                    <li>Community-based exercise groups, cardiac support networks, and periodic re-evaluation.</li>
+                    <li>Goal: sustained behavioral change and prevention of deconditioning and recurrent events.</li>
+                </ul>
+            </div>
+
+            <h3 class="section-head-sm"><span class="num">4.2</span> Core Components of a Comprehensive CR Program</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Component</th><th>Description</th><th>Evidence Level</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Exercise training</td><td>Aerobic (walking, cycling) + resistance (light weights, bands)</td><td>Class I, A</td></tr>
+                        <tr><td>Risk-factor education</td><td>Lipids, BP, diabetes, smoking, weight management</td><td>Class I, A</td></tr>
+                        <tr><td>Nutritional counseling</td><td>Heart-healthy diet (Mediterranean, DASH), sodium reduction</td><td>Class I, B</td></tr>
+                        <tr><td>Psychosocial support</td><td>Anxiety, depression, stress management, peer support</td><td>Class I, B</td></tr>
+                        <tr><td>Medication optimization</td><td>Antiplatelet, statin, beta-blocker, ACEi/ARB, adherence support</td><td>Class I, A</td></tr>
+                        <tr><td>Smoking cessation</td><td>Behavioral counseling + pharmacotherapy (varenicline, NRT)</td><td>Class I, A</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 5. CLINICAL REASONING -->
+        <!-- ============================================================ -->
+        <section class="section" id="clinical-reasoning">
+            <h2 class="section-head"><span class="num">05</span> Clinical Reasoning</h2>
+
+            <div class="highlight-box gold">
+                <strong>🧠 Thinking Like a Cardiologist</strong><br />
+                When you evaluate a patient for cardiac rehabilitation, you are not simply checking a box. You are
+                performing a comprehensive risk assessment and formulating a personalized recovery plan. Consider
+                these questions:
+                <ul style="padding-left:1.4rem; margin-top:0.4rem; list-style-type:disc;">
+                    <li>What was the index event, and what is the patient's residual risk?</li>
+                    <li>What is the patient's functional capacity, and how does it compare to the demands of their daily life?</li>
+                    <li>Are there comorbidities that require special attention (e.g., heart failure, CKD, PAD, COPD)?</li>
+                    <li>What are the psychosocial barriers — anxiety, depression, social isolation, financial constraints?</li>
+                    <li>Is the patient motivated, and what are their personal goals for recovery?</li>
+                </ul>
+                <br />
+                <strong>The key is to individualize</strong> — no two patients are alike, and a one-size-fits-all
+                approach will fail. The art of cardiac rehabilitation lies in tailoring the intensity, mode, and
+                setting of exercise, as well as the educational content, to the patient's unique clinical profile
+                and personal circumstances.
+            </div>
+
+            <p>
+                One of the most common cognitive errors in CR is assuming that a patient who has had a "minor" event
+                (e.g., a small NSTEMI) requires less rehabilitation than a patient with a large STEMI. This is a
+                dangerous simplification. The patient's psychological response, deconditioning, and risk-factor burden
+                often drive the need for rehabilitation more than the event size itself.
+            </p>
+            <p>
+                Another important consideration is the timing of referral. The traditional model of waiting 4–6 weeks
+                after discharge for Phase II is being challenged. Early referral — even during the hospitalization —
+                improves engagement and reduces drop-out rates. As a clinician, you should initiate the conversation
+                early and set expectations about the journey ahead.
+            </p>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 6. PATIENT SELECTION & CONTRAINDICATIONS -->
+        <!-- ============================================================ -->
+        <section class="section" id="patient-selection">
+            <h2 class="section-head"><span class="num">06</span> Patient Selection &amp; Contraindications</h2>
+
+            <p>
+                Not every patient is a candidate for standard CR, and careful risk stratification is essential.
+                The table below outlines the key indications and contraindications.
+            </p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Indications</th><th>Absolute Contraindications</th><th>Relative Contraindications</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Acute MI (STEMI / NSTEMI)</td>
+                            <td>Unstable angina</td>
+                            <td>Severe valvular stenosis (aortic)</td>
+                        </tr>
+                        <tr>
+                            <td>PCI or CABG</td>
+                            <td>Uncontrolled heart failure (decompensated)</td>
+                            <td>Uncontrolled atrial/ventricular arrhythmias</td>
+                        </tr>
+                        <tr>
+                            <td>Stable angina / ischemic heart disease</td>
+                            <td>Unstable arrhythmias (VT, VF)</td>
+                            <td>Severe hypertension (SBP &gt; 200 mmHg)</td>
+                        </tr>
+                        <tr>
+                            <td>Heart failure (HFrEF or HFpEF)</td>
+                            <td>Acute pericarditis / myocarditis</td>
+                            <td>Complex congenital heart disease</td>
+                        </tr>
+                        <tr>
+                            <td>Valvular heart disease (post-surgery)</td>
+                            <td>Severe aortic stenosis (symptomatic)</td>
+                            <td>Advanced CKD (dialysis-dependent)</td>
+                        </tr>
+                        <tr>
+                            <td>Post-heart transplant</td>
+                            <td>Acute pulmonary embolism</td>
+                            <td>Severe cognitive impairment</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="highlight-box red">
+                <strong>⚠️ Clinical Pearl</strong><br />
+                Always perform a <strong>pre-exercise risk assessment</strong> before starting a supervised program.
+                This includes a symptom-limited exercise test (or functional capacity assessment), a review of
+                medications, and an evaluation of the patient's ability to understand and comply with the program.
+                The patient's own perception of their functional capacity is often inaccurate — objective testing
+                is invaluable.
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 7. DIAGNOSTIC APPROACH -->
+        <!-- ============================================================ -->
+        <section class="section" id="diagnostic-approach">
+            <h2 class="section-head"><span class="num">07</span> Diagnostic &amp; Pre-Participation Assessment</h2>
+
+            <h3 class="section-head-sm"><span class="num">7.1</span> Clinical Evaluation</h3>
+            <div class="card">
+                <ul style="padding-left:1.4rem; list-style-type:disc;">
+                    <li><strong>History:</strong> Index event details, residual symptoms (angina, dyspnea, palpitations),
+                        functional capacity (METs, daily activities), psychosocial history, medications, and adherence.</li>
+                    <li><strong>Physical examination:</strong> Vital signs, cardiovascular exam (murmurs, JVP, peripheral
+                        edema), pulmonary auscultation, and assessment for musculoskeletal limitations.</li>
+                    <li><strong>Risk factor assessment:</strong> Lipid panel, HbA1c, renal function, and blood pressure control.</li>
+                </ul>
+            </div>
+
+            <h3 class="section-head-sm"><span class="num">7.2</span> Functional Capacity Assessment</h3>
+            <div class="card">
+                <ul style="padding-left:1.4rem; list-style-type:disc;">
+                    <li><strong>6-Minute Walk Test (6MWT):</strong> Simple, reproducible, and correlates with functional capacity.
+                        A distance &lt; 300 m indicates high risk.</li>
+                    <li><strong>Cardiopulmonary Exercise Testing (CPET):</strong> Gold standard for assessing peak VO₂,
+                        anaerobic threshold, and ventilatory efficiency. Provides objective data for exercise prescription
+                        and risk stratification.</li>
+                    <li><strong>Submaximal exercise testing:</strong> Useful in patients who cannot perform maximal testing
+                        (e.g., elderly, deconditioned).</li>
+                </ul>
+            </div>
+
+            <h3 class="section-head-sm"><span class="num">7.3</span> Risk Stratification</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Risk Level</th><th>Criteria</th><th>Supervision Required</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Low</strong></td>
+                            <td>LVEF &gt; 50%, no residual ischemia, functional capacity &gt; 7 METs, no arrhythmias</td>
+                            <td>Unsupervised / home-based with monitoring</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Moderate</strong></td>
+                            <td>LVEF 40–50%, mild symptoms, functional capacity 5–7 METs, occasional PVCs</td>
+                            <td>Supervised Phase II, ECG monitoring during exercise</td>
+                        </tr>
+                        <tr>
+                            <td><strong>High</strong></td>
+                            <td>LVEF &lt; 40%, heart failure, functional capacity &lt; 5 METs, complex arrhythmias</td>
+                            <td>Close supervision, continuous ECG monitoring, medical presence</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 8. MANAGEMENT APPROACH -->
+        <!-- ============================================================ -->
+        <section class="section" id="management">
+            <h2 class="section-head"><span class="num">08</span> Management Approach</h2>
+
+            <h3 class="section-head-sm"><span class="num">8.1</span> Initial Stabilization &amp; Phase I</h3>
+            <div class="highlight-box green">
+                <strong>📋 Stepwise Bedside Algorithm — Phase I</strong>
+                <ol style="padding-left:1.4rem; margin-top:0.4rem;">
+                    <li><strong>Hemodynamic stabilization</strong> — ensure the patient is pain-free, hemodynamically stable,
+                        and free of ongoing ischemia.</li>
+                    <li><strong>Early mobilization</strong> — sitting up in bed, dangling legs, standing, and short ambulation
+                        with assistance.</li>
+                    <li><strong>Patient education</strong> — explain the diagnosis, the importance of secondary prevention,
+                        and the rehabilitation pathway.</li>
+                    <li><strong>Risk-factor assessment</strong> — measure lipids, HbA1c, blood pressure, and initiate
+                        guideline-directed medical therapy.</li>
+                    <li><strong>Referral</strong> — formally refer the patient to a Phase II program before discharge.</li>
+                </ol>
+            </div>
+
+            <h3 class="section-head-sm"><span class="num">8.2</span> Exercise Prescription (Phase II)</h3>
+            <div class="card">
+                <div class="card-title"><span class="icon">📋</span> FITT Principle</div>
+                <ul style="padding-left:1.4rem; list-style-type:disc;">
+                    <li><strong>Frequency:</strong> 3–5 days per week.</li>
+                    <li><strong>Intensity:</strong> 40–80% of heart rate reserve (HRR) or 60–85% of peak heart rate.
+                        Use the Borg Rating of Perceived Exertion (RPE) — target 12–14 (somewhat hard).</li>
+                    <li><strong>Time:</strong> 20–60 minutes per session, including warm-up and cool-down.</li>
+                    <li><strong>Type:</strong> Aerobic (walking, cycling, swimming) + resistance training (8–10 exercises,
+                        1–3 sets of 10–15 reps).</li>
+                </ul>
+                <p style="margin-top:0.5rem; font-size:0.95rem; color:var(--gray-500);">
+                    <strong>💡 Clinical Pearl:</strong> Start at the lower end of the intensity range for deconditioned
+                    or high-risk patients and progress gradually. The goal is to achieve 150–300 minutes of moderate-intensity
+                    exercise per week.
+                </p>
+            </div>
+
+            <h3 class="section-head-sm"><span class="num">8.3</span> Pharmacological Management</h3>
+            <div class="table-wrap">
+                <table class="drug-table">
+                    <thead>
+                        <tr><th>Medication Class</th><th>Indication</th><th>Key Considerations</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Antiplatelet</td>
+                            <td>Secondary prevention (CAD, post-PCI/CABG)</td>
+                            <td>Aspirin + P2Y₁₂ inhibitor (ticagrelor/clopidogrel) for 12 months</td>
+                        </tr>
+                        <tr>
+                            <td>High-intensity statin</td>
+                            <td>LDL-C reduction, plaque stabilization</td>
+                            <td>Target LDL-C &lt; 55 mg/dL (1.4 mmol/L)</td>
+                        </tr>
+                        <tr>
+                            <td>Beta-blocker</td>
+                            <td>Post-MI, HFrEF, arrhythmia control</td>
+                            <td>Bisoprolol, carvedilol, metoprolol succinate</td>
+                        </tr>
+                        <tr>
+                            <td>ACEi / ARB</td>
+                            <td>HF, hypertension, post-MI remodeling</td>
+                            <td>Titrate to target dose; monitor K⁺ and renal function</td>
+                        </tr>
+                        <tr>
+                            <td>SGLT2 inhibitor</td>
+                            <td>HF (regardless of EF), CKD, T2DM</td>
+                            <td>Empagliflozin, dapagliflozin — class I indication</td>
+                        </tr>
+                        <tr>
+                            <td>Mineralocorticoid antagonist</td>
+                            <td>HFrEF (post-MI, LVEF ≤ 35%)</td>
+                            <td>Spironolactone, eplerenone</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="section-head-sm"><span class="num">8.4</span> Non-Pharmacological Management</h3>
+            <div class="card">
+                <ul style="padding-left:1.4rem; list-style-type:disc;">
+                    <li><strong>Dietary counseling:</strong> Mediterranean diet, DASH diet, sodium restriction (&lt; 2 g/day),
+                        increased intake of fruits, vegetables, whole grains, and omega-3 fatty acids.</li>
+                    <li><strong>Smoking cessation:</strong> Behavioral support + pharmacotherapy (varenicline, nicotine
+                        replacement therapy).</li>
+                    <li><strong>Weight management:</strong> Target BMI 18.5–24.9; waist circumference &lt; 102 cm (men) /
+                        &lt; 88 cm (women).</li>
+                    <li><strong>Stress management:</strong> Cognitive-behavioral therapy, mindfulness, relaxation techniques,
+                        and peer support groups.</li>
+                </ul>
+            </div>
+
+            <h3 class="section-head-sm"><span class="num">8.5</span> Special Situations</h3>
+            <div class="card">
+                <ul style="padding-left:1.4rem; list-style-type:disc;">
+                    <li><strong>Heart failure (HFrEF):</strong> Focus on low-to-moderate intensity aerobic exercise.
+                        Resistance training should be light. Monitor for signs of decompensation.</li>
+                    <li><strong>Post-CABG:</strong> Sternal precautions for 6–8 weeks — avoid upper-body resistance training
+                        during this period.</li>
+                    <li><strong>Elderly patients:</strong> Emphasize fall prevention, functional mobility, and social engagement.
+                        Use lower-intensity exercise with longer warm-up and cool-down periods.</li>
+                    <li><strong>Patients with PAD:</strong> Supervised walking programs (claudication) are highly effective
+                        and should be incorporated.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 9. COMPLICATIONS -->
+        <!-- ============================================================ -->
+        <section class="section" id="complications">
+            <h2 class="section-head"><span class="num">09</span> Complications &amp; Risk Mitigation</h2>
+
+            <p>
+                While cardiac rehabilitation is very safe when properly prescribed and supervised, complications can occur.
+                The most serious is exercise-related cardiac arrest, though this is rare (1 per 50,000–100,000 patient-hours).
+                More common are musculoskeletal injuries, dizziness, and hypotension.
+            </p>
+
+            <div class="comp-grid">
+                <div class="comp-item">
+                    <div class="title">Cardiac Arrest / Arrhythmia</div>
+                    <div class="desc">Risk is highest in patients with LVEF &lt; 30%, uncontrolled arrhythmias, or active ischemia.
+                        Ensure emergency equipment is available and staff are trained in BLS/ACLS.</div>
+                </div>
+                <div class="comp-item">
+                    <div class="title">Musculoskeletal Injury</div>
+                    <div class="desc">Most common complication. Prevent with proper warm-up, cool-down, and gradual
+                        progression of intensity. Address with activity modification and physiotherapy.</div>
+                </div>
+                <div class="comp-item">
+                    <div class="title">Hypotension / Syncope</div>
+                    <div class="desc">Often related to dehydration, vasodilator medications, or exercise-induced
+                        hypotension. Monitor blood pressure during and after exercise; adjust medications if needed.</div>
+                </div>
+                <div class="comp-item">
+                    <div class="title">Angina / Ischemia</div>
+                    <div class="desc">Indicates inadequate medical therapy or inappropriate exercise intensity.
+                        Evaluate for residual coronary disease; consider stress testing or angiography.</div>
+                </div>
+                <div class="comp-item">
+                    <div class="title">Psychosocial Distress</div>
+                    <div class="desc">Depression and anxiety are common and can be exacerbated by the rehabilitation
+                        process. Screen regularly and provide psychological support or referral to mental health services.</div>
+                </div>
+            </div>
+
+            <div class="highlight-box red">
+                <strong>🆘 Emergency Protocol</strong><br />
+                Every CR facility must have a clear emergency plan: 1) immediate recognition of cardiac arrest,
+                2) prompt initiation of CPR and defibrillation (within 3 minutes), 3) activation of the hospital
+                code team, and 4) post-resuscitation care. Regular drills are essential.
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 10. COMMON PITFALLS -->
+        <!-- ============================================================ -->
+        <section class="section" id="pitfalls">
+            <h2 class="section-head"><span class="num">10</span> Common Pitfalls</h2>
+
+            <ul class="pitfall-list">
+                <li><strong>Under-referral:</strong> Many eligible patients — especially women, the elderly, and minority groups —
+                    are not referred to CR. A systematic referral process (e.g., automatic referral from the inpatient
+                    cardiology service) is essential.</li>
+                <li><strong>One-size-fits-all exercise prescription:</strong> Prescribing the same intensity and duration
+                    to all patients ignores individual differences in functional capacity, comorbidities, and goals.</li>
+                <li><strong>Neglecting the psychosocial dimension:</strong> Anxiety, depression, and social isolation
+                    are major barriers to adherence and recovery. Addressing these is as important as the exercise itself.</li>
+                <li><strong>Failure to address medication adherence:</strong> Patients may be on complex regimens.
+                    Ensure they understand the importance of each medication and address barriers to adherence.</li>
+                <li><strong>Inadequate long-term follow-up:</strong> After completing Phase II, many patients drop out
+                    of exercise. A clear plan for Phase III and IV maintenance is critical for sustained benefit.</li>
+                <li><strong>Ignoring the patient's goals:</strong> Patients are more likely to engage when the program
+                    aligns with their personal priorities — whether that's returning to work, playing with grandchildren,
+                    or improving quality of life.</li>
+            </ul>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 11. CLINICAL PEARLS -->
+        <!-- ============================================================ -->
+        <section class="section" id="pearls">
+            <h2 class="section-head"><span class="num">11</span> Clinical Pearls</h2>
+
+            <div class="pearl-card">
+                <strong>💡 Pearl 1:</strong> Cardiac rehabilitation is a <em>class I, level A</em> recommendation for
+                patients with acute coronary syndrome, PCI, CABG, and heart failure. It should be viewed as a
+                <em>standard of care</em>, not an optional add-on.
+            </div>
+
+            <div class="pearl-card">
+                <strong>💡 Pearl 2:</strong> The single best predictor of CR adherence is the patient's <em>perceived
+                self-efficacy</em> — their confidence in their ability to engage in exercise. Spend time building
+                this through graded success and positive reinforcement.
+            </div>
+
+            <div class="pearl-card">
+                <strong>💡 Pearl 3:</strong> Use the <em>Borg RPE scale</em> (6–20) to guide exercise intensity in
+                patients who are not on continuous ECG monitoring. A target RPE of 12–14 ("somewhat hard") correlates
+                well with 60–70% of peak heart rate.
+            </div>
+
+            <div class="pearl-card">
+                <strong>💡 Pearl 4:</strong> <em>Resistance training</em> is safe and effective in cardiac patients,
+                including those with heart failure, as long as it is introduced gradually and avoids sustained
+                isometric (Valsalva) maneuvers.
+            </div>
+
+            <div class="pearl-card">
+                <strong>💡 Pearl 5:</strong> <em>Home-based CR</em> with remote monitoring (e.g., wearable devices,
+                tele-rehabilitation) is an effective alternative for patients who cannot attend center-based programs
+                due to distance, transport, or time constraints.
+            </div>
+
+            <div class="pearl-card">
+                <strong>💡 Pearl 6:</strong> Always assess for <em>orthostatic hypotension</em> before and after
+                exercise, especially in patients on multiple antihypertensives or with autonomic dysfunction.
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+...
+
+[Message clipped]  View entire message
